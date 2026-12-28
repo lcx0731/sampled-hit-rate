@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Use the macOS system trust store for the GroupLens certificate chain.
+    runs-on: macos-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -19,6 +20,7 @@ jobs:
         python: ["3.11", "3.13"]
     env:
       OPENBLAS_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -37,7 +39,7 @@ jobs:
         run: python -m pytest -q
       - name: Reproduce the MovieLens analysis
         run: |
-          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+          /usr/bin/curl --fail --silent --show-error --location --retry 3 --max-time 120 \
             --output .ratings.zip 'https://files.grouplens.org/datasets/movielens/ml-100k.zip'
           hit-study --archive .ratings.zip --output reproduced
           cmp results/summary.json reproduced/summary.json

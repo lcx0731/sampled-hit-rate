@@ -69,6 +69,9 @@ cmp results/summary.json reproduced/summary.json
 
 The last command is silent on a match. The CLI also writes
 `reproduced/comparison.png`. Only aggregate outputs are published.
+If your command-line client cannot verify the GroupLens certificate
+chain, download the ZIP from the [official page](https://grouplens.org/datasets/movielens/100k/)
+with a browser that validates it and pass its path to `--archive`.
 
 ## Evaluation design
 
