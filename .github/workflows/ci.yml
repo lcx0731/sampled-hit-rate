@@ -1,0 +1,44 @@
+name: Verify sampled rankings
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install the package and test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install --no-deps .
+          python -m pip check
+      - name: Verify counting, time split and ranking invariants
+        run: python -m pytest -q
+      - name: Reproduce the MovieLens analysis
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+            --output .ratings.zip 'https://files.grouplens.org/datasets/movielens/ml-100k.zip'
+          hit-study --archive .ratings.zip --output reproduced
+          cmp results/summary.json reproduced/summary.json
+          test -s reproduced/comparison.png

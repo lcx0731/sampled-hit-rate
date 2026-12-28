@@ -1,0 +1,175 @@
+{
+  "split": {
+    "cutoff_utc": "1998-01-01T00:00:00+00:00",
+    "train_rows": 52899,
+    "test_rows": 47101,
+    "train_items": 1493,
+    "train_users": 530,
+    "with_enough_likes": 521,
+    "min_likes": 5,
+    "queries": 132,
+    "seed": 20261228,
+    "possible_targets": 3116,
+    "competitor_range": [
+      969,
+      1485
+    ]
+  },
+  "k": 10,
+  "protocols": [
+    {
+      "competitors": 19,
+      "jaccard": 0.82305645,
+      "popularity": 0.81021669,
+      "gap_pp": 1.283976,
+      "uniform_target_mean": {
+        "jaccard": 0.84637851,
+        "popularity": 0.83310548
+      },
+      "shared": {
+        "jaccard_wins": 0.71822636,
+        "ties": 0.14056461,
+        "popularity_wins": 0.14120903,
+        "gap_sd_pp": 1.574181
+      },
+      "independent": {
+        "jaccard_wins": 0.66721462,
+        "ties": 0.11858621,
+        "popularity_wins": 0.21419917,
+        "gap_sd_pp": 2.114274
+      }
+    },
+    {
+      "competitors": 49,
+      "jaccard": 0.53752419,
+      "popularity": 0.55652238,
+      "gap_pp": -1.89982,
+      "uniform_target_mean": {
+        "jaccard": 0.57794964,
+        "popularity": 0.57893488
+      },
+      "shared": {
+        "jaccard_wins": 0.15753786,
+        "ties": 0.09379868,
+        "popularity_wins": 0.74866347,
+        "gap_sd_pp": 2.276334
+      },
+      "independent": {
+        "jaccard_wins": 0.19335039,
+        "ties": 0.08846912,
+        "popularity_wins": 0.71818049,
+        "gap_sd_pp": 2.639083
+      }
+    },
+    {
+      "competitors": 99,
+      "jaccard": 0.36339334,
+      "popularity": 0.38741117,
+      "gap_pp": -2.401783,
+      "uniform_target_mean": {
+        "jaccard": 0.41341751,
+        "popularity": 0.41018751
+      },
+      "shared": {
+        "jaccard_wins": 0.09344778,
+        "ties": 0.07404492,
+        "popularity_wins": 0.8325073,
+        "gap_sd_pp": 2.108105
+      },
+      "independent": {
+        "jaccard_wins": 0.11654277,
+        "ties": 0.07569796,
+        "popularity_wins": 0.80775927,
+        "gap_sd_pp": 2.336513
+      }
+    },
+    {
+      "competitors": 199,
+      "jaccard": 0.26407937,
+      "popularity": 0.23571677,
+      "gap_pp": 2.83626,
+      "uniform_target_mean": {
+        "jaccard": 0.2737584,
+        "popularity": 0.27378329
+      },
+      "shared": {
+        "jaccard_wins": 0.92578993,
+        "ties": 0.04479612,
+        "popularity_wins": 0.02941395,
+        "gap_sd_pp": 1.710456
+      },
+      "independent": {
+        "jaccard_wins": 0.91440174,
+        "ties": 0.04860788,
+        "popularity_wins": 0.03699038,
+        "gap_sd_pp": 1.803871
+      }
+    },
+    {
+      "competitors": 499,
+      "jaccard": 0.16222162,
+      "popularity": 0.13354044,
+      "gap_pp": 2.868118,
+      "uniform_target_mean": {
+        "jaccard": 0.15221915,
+        "popularity": 0.15472214
+      },
+      "shared": {
+        "jaccard_wins": 0.96405511,
+        "ties": 0.02613701,
+        "popularity_wins": 0.00980789,
+        "gap_sd_pp": 1.383757
+      },
+      "independent": {
+        "jaccard_wins": 0.96212047,
+        "ties": 0.02702235,
+        "popularity_wins": 0.01085717,
+        "gap_sd_pp": 1.396795
+      }
+    },
+    {
+      "competitors": 899,
+      "jaccard": 0.09202999,
+      "popularity": 0.10724679,
+      "gap_pp": -1.52168,
+      "uniform_target_mean": {
+        "jaccard": 0.10157541,
+        "popularity": 0.10540561
+      },
+      "shared": {
+        "jaccard_wins": 0.01591466,
+        "ties": 0.07136305,
+        "popularity_wins": 0.91272229,
+        "gap_sd_pp": 0.85252
+      },
+      "independent": {
+        "jaccard_wins": 0.01591481,
+        "ties": 0.07136336,
+        "popularity_wins": 0.91272183,
+        "gap_sd_pp": 0.852522
+      }
+    },
+    {
+      "competitors": "all",
+      "jaccard": 0.07575758,
+      "popularity": 0.09090909,
+      "gap_pp": -1.515152,
+      "uniform_target_mean": {
+        "jaccard": 0.07630642,
+        "popularity": 0.08044843
+      },
+      "shared": {
+        "jaccard_wins": 0.0,
+        "ties": 0.0,
+        "popularity_wins": 1.0,
+        "gap_sd_pp": 0.0
+      },
+      "independent": {
+        "jaccard_wins": 0.0,
+        "ties": 0.0,
+        "popularity_wins": 1.0,
+        "gap_sd_pp": 0.0
+      }
+    }
+  ]
+}
